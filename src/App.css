@@ -1,38 +1,222 @@
-.App {
-  text-align: center;
+/* Reset defaults */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+  background-color: #DBC2A6; /* light beige background */
+  color: #414A37; /* dark green text */
+  line-height: 1.6;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* Navbar */
+.navbar {
+  background: #414A37; /* dark green */
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  border-bottom: 3px solid #99744A; /* brown accent */
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.navbar ul {
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 2rem;
+  list-style: none;
 }
 
-.App-link {
-  color: #61dafb;
+.navbar a {
+  color: #DBC2A6; /* light beige text */
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.navbar a:hover {
+  color: #99744A; /* brown hover */
+}
+
+/* Profile Section */
+.profile {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: #99744A; /* brown card */
+  color: #DBC2A6; /* light text */
+  margin: 2rem auto;
+  border-radius: 12px;
+  max-width: 900px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.profile-img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  border: 4px solid #DBC2A6; /* light beige border */
+}
+
+.profile h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.profile p {
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin: auto;
+}
+
+/* Portfolio Section */
+.portfolio {
+  padding: 3rem 2rem;
+}
+
+.portfolio h1 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.filters div {
+  background: #414A37; /* dark green filter boxes */
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  color: #DBC2A6;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.project-card {
+  background: #99744A; /* brown card */
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  color: #DBC2A6;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.project-card a {
+  display: inline-block;
+  margin-top: 0.5rem;
+  text-decoration: none;
+  color: #414A37; /* dark green button text */
+  background: #DBC2A6; /* light button background */
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.project-card a:hover {
+  background: #414A37; /* dark green hover */
+  color: #DBC2A6;
+}
+
+/* Contact Section */
+.contact {
+  padding: 3rem 2rem;
+  max-width: 600px;
+  margin: auto;
+  background: #414A37; /* dark green */
+  color: #DBC2A6;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.contact h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.contact input,
+.contact textarea {
+  width: 100%;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  border-radius: 6px;
+  border: 1px solid #DBC2A6;
+  font-size: 1rem;
+  background: #DBC2A6;
+  color: #414A37;
+}
+
+.contact textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.contact button {
+  display: block;
+  width: 100%;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 6px;
+  background: #DBC2A6;
+  color: #414A37;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.contact button:hover {
+  background: #99744A;
+  color: #DBC2A6;
+}
+
+/* Blog Section */
+.blog {
+  padding: 3rem 2rem;
+  max-width: 900px;
+  margin: auto;
+}
+
+.blog h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.blog-post {
+  background: #99744A; /* brown card */
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  color: #DBC2A6;
+}
+
+.blog-post h3 {
+  margin-bottom: 0.5rem;
+}
+
+.blog-post small {
+  display: block;
+  margin-bottom: 1rem;
+  color: #DBC2A6cc; /* semi-transparent for date */
+}
+
+.blog-post p {
+  color: #DBC2A6;
 }
